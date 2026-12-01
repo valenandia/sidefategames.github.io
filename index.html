@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="SideFate Games is an independent studio making The Tale of Mind, an RPG about human emotions.">
-  <meta name="theme-color" content="#fff">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="SideFate Games is an independent studio developing The Tale of Mind, an RPG about human emotions.">
   <link rel="icon" type="image/png" href="./icon_little.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,87 +13,191 @@
 
   <style>
     :root {
-      color-scheme: light;
-      background: #fff;
-      color: #111;
-      --accent: #245de0;
-      font: 1rem/1.55 "Space Grotesk", Arial, sans-serif;
+      color-scheme: dark;
+      --background: #080808;
+      --panel: #111;
+      --border: #343434;
+      --text: #f7f7f7;
+      --muted: #bdbdbd;
+      --accent: #c8ff36;
+      background: var(--background);
+      color: var(--text);
+      font: 1rem/1.6 "Space Grotesk", Arial, sans-serif;
     }
 
     * { box-sizing: border-box; }
     body, h1, h2, p { margin: 0; }
+    a { color: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
 
     .shell {
       width: min(76rem, calc(100% - 2rem));
       margin-inline: auto;
     }
 
-    header {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 1rem;
-      align-items: start;
-      padding-block: clamp(2rem, 6vw, 5rem) 2rem;
+    .topbar {
+      background: #000;
+      border-bottom: 1px solid var(--border);
     }
+
+    .bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      gap: .75rem 1rem;
+      min-height: 5.5rem;
+      padding-block: .75rem;
+    }
+
+    .brand { justify-self: start; }
 
     .studio-logo {
-      width: clamp(2.75rem, 7vw, 5rem);
+      display: block;
+      width: clamp(8rem, 17vw, 14rem);
       height: auto;
-      filter: grayscale(1);
+      max-height: 4.5rem;
+      object-fit: contain;
     }
 
-    .intro { text-align: right; }
-
-    h1, #game-title {
-      font-weight: 700;
-      line-height: .98;
-      letter-spacing: -.055em;
-      text-transform: uppercase;
+    .languages {
+      position: relative;
+      z-index: 2;
+      justify-self: end;
+      width: 5.75rem;
     }
 
-    h1 { font-size: clamp(2rem, 7vw, 6rem); }
+    .languages summary,
+    .language-options button {
+      display: flex;
+      align-items: center;
+      gap: .45rem;
+      width: 100%;
+      min-height: 2.5rem;
+      padding: .35rem .5rem;
+      background: #171717;
+      color: #fff;
+      font: 700 .8rem/1 "Space Grotesk", Arial, sans-serif;
+      cursor: pointer;
+    }
+
+    .languages summary {
+      border: 1px solid #444;
+      list-style: none;
+    }
+
+    .languages summary::-webkit-details-marker { display: none; }
+
+    .languages summary::after {
+      content: "";
+      width: .32rem;
+      height: .32rem;
+      margin-inline-start: auto;
+      border-right: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+      transform: rotate(45deg);
+    }
+
+    .languages[open] summary::after { transform: rotate(225deg); }
+
+    .language-options {
+      position: absolute;
+      inset: 100% 0 auto;
+      border: 1px solid #444;
+      border-top: 0;
+    }
+
+    .language-options button { border: 0; }
+
+    .language-options button:hover,
+    .language-options button[aria-pressed="true"] {
+      background: #292929;
+      color: var(--accent);
+    }
+
+    .languages img {
+      width: 1.65rem;
+      height: 1.1rem;
+      object-fit: cover;
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: .35rem;
+    }
+
+    .social-icon {
+      display: grid;
+      place-items: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      border: 1px solid #555;
+      background: #171717;
+      color: #bdbdbd;
+    }
+
+    .social-icon:hover,
+    .social-icon:focus-visible {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #111;
+    }
+
+    .social-icon svg {
+      width: 1.25rem;
+      height: 1.25rem;
+      fill: currentColor;
+    }
+
+    .social-icon .outline-icon {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .intro {
+      padding-block: clamp(2.5rem, 6vw, 5rem) 2rem;
+      text-align: center;
+    }
+
+    .intro h1 {
+      color: var(--accent);
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      line-height: 1.15;
+    }
 
     .mission {
-      max-width: 46ch;
-      margin: .85rem 0 0 auto;
+      max-width: 62ch;
+      margin: .85rem auto 0;
+      color: var(--muted);
     }
 
     .game {
-      display: grid;
-      grid-template-columns: 1fr 1.1fr;
-      border: 1px solid #111;
-      background: #111;
-      color: #fff;
+      padding: clamp(1.5rem, 5vw, 4rem);
+      border: 1px solid var(--accent);
+      background: var(--panel);
+      text-align: center;
     }
-
-    .art {
-      display: grid;
-      place-items: center;
-      padding: clamp(1rem, 4vw, 3rem);
-      background: #f1f1f1;
-    }
-
-    .game-image {
-      display: block;
-      width: min(100%, 28rem);
-      height: auto;
-      border: 2px solid var(--accent);
-    }
-
-    .game-copy { padding: clamp(1.2rem, 4vw, 3rem); }
 
     .label, .demo {
-      font: 700 .76rem/1.45 ui-monospace, monospace;
+      font: 700 .8rem/1.45 ui-monospace, monospace;
       letter-spacing: .08em;
       text-transform: uppercase;
     }
 
     #game-title {
-      display: inline-block;
       margin-top: .65rem;
-      padding: .18em .25em .25em;
-      border: 2px solid var(--accent);
-      font-size: clamp(2rem, 4.6vw, 4.25rem);
+      font-size: clamp(2rem, 5vw, 4.25rem);
+      line-height: 1;
+      letter-spacing: -.055em;
+      text-transform: uppercase;
     }
 
     .tagline {
@@ -102,179 +206,367 @@
     }
 
     .description {
-      margin-top: .65rem;
       max-width: 55ch;
+      margin: .65rem auto 0;
       color: #ddd;
     }
 
     .demo {
       margin-top: 1.25rem;
-      padding-top: .75rem;
-      border-top: 2px solid var(--accent);
+      color: var(--accent);
     }
 
     .contact {
       display: grid;
-      grid-template-columns: 1fr auto;
+      grid-template-columns: minmax(0, 1fr) auto;
       align-items: center;
       gap: 1.5rem 2rem;
       margin-top: 1.5rem;
       padding: clamp(1.25rem, 4vw, 3rem);
-      border: 1px solid var(--accent);
-      border-inline-start-width: .375rem;
-      background: #edf3ff;
+      border: 1px solid var(--border);
+      background: #121212;
+    }
+
+    .contact-heading {
+      font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+      line-height: 1.2;
     }
 
     .contact-copy {
-      max-width: 34ch;
-      font-size: clamp(1.25rem, 2.5vw, 2rem);
-      font-weight: 700;
-      line-height: 1.2;
-      letter-spacing: -.025em;
-      text-wrap: pretty;
+      max-width: 58ch;
+      margin-top: .5rem;
+      color: var(--muted);
     }
 
-    .contact .social {
+    .email {
       display: inline-block;
+      width: fit-content;
       max-width: 100%;
       padding: .85rem 1.2rem;
-      border: 1px solid var(--accent);
-      background: var(--accent);
-      color: #fff;
+      background: #ddd;
+      color: #000;
       font-weight: 700;
       text-decoration: none;
       overflow-wrap: anywhere;
     }
 
-    .contact .social:hover { text-decoration: underline; }
-    .contact .email-arrow { margin-inline-start: .4em; }
+    .email:hover { text-decoration: underline; }
 
-    footer {
-      padding-block: 2.5rem 3rem;
-      font-size: .8rem;
-      text-align: center;
+    .site-footer {
+      margin-top: 3rem;
+      padding-block: 2rem 1.5rem;
+      border-top: 1px solid var(--border);
+      border-bottom: 2px solid var(--accent);
+      background: #000;
     }
 
-    #follow-us {
-      margin-bottom: 1.5rem;
-      font-size: clamp(1.65rem, 4vw, 2.5rem);
-      font-weight: 700;
-      line-height: 1.15;
-    }
-
-    .footer-nav {
+    .footer-row, .footer-links, .footer-community {
       display: flex;
       align-items: center;
-      justify-content: center;
       flex-wrap: wrap;
-      gap: .5rem 1.2rem;
     }
 
-    .footer-nav a {
-      color: inherit;
-      text-underline-offset: .2em;
+    .footer-row {
+      justify-content: space-between;
+      gap: 1.5rem 2rem;
     }
 
-    .footer-nav a:hover { color: var(--accent); }
+    .footer-links { gap: .5rem 1.25rem; }
 
-    .footer-nav .social-icon {
-      display: grid;
-      place-items: center;
-      width: 4rem;
-      height: 4rem;
-      border: 1px solid var(--accent);
-      background: var(--accent);
-      color: #fff;
+    .footer-links a {
+      font-weight: 700;
+      text-decoration: none;
     }
 
-    .footer-nav .social-icon:hover {
-      border-color: #111;
-      background: #111;
-    }
+    .footer-links a:hover { color: var(--accent); }
 
-    .social:focus-visible,
-    .social-icon:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
-    }
+    .footer-community { gap: .75rem; }
+    .footer-community h2 { font-size: .95rem; }
+    .site-footer .studio-logo { width: clamp(7rem, 15vw, 11rem); }
 
-    .social-icon svg {
-      width: 1.9rem;
-      height: 1.9rem;
-      fill: currentColor;
+    .copyright {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: .8rem;
     }
-
-    .copyright { margin-top: 4rem; }
 
     @media (max-width: 760px) {
       .contact { grid-template-columns: minmax(0, 1fr); }
     }
 
     @media (max-width: 640px) {
-      .game { grid-template-columns: 1fr; }
-      .art { min-height: 10rem; }
+      .bar { grid-template-columns: minmax(0, 1fr) auto; }
+      .bar .socials { grid-area: 2 / 1 / 3 / -1; }
+      .bar .languages { grid-area: 1 / 2; }
     }
   </style>
 </head>
-
 <body>
-  <header class="shell">
-    <img class="studio-logo" src="./icon_little.png" alt="">
-    <div class="intro">
-      <h1>SideFate Games</h1>
-      <p class="mission">
-        SideFate Games is an independent studio creating games about choice, consequence, and fate.
-        We believe that every path matters and every story deserves to be told.
-      </p>
+  <header class="topbar">
+    <div class="shell bar">
+      <a class="brand" href="#studio">
+        <img class="studio-logo" src="./SideFate%20G%20A%20M%20E%20Sw.png" alt="SideFate Games">
+      </a>
+
+      <div class="socials" data-socials role="group" aria-label="Social media"></div>
+
+      <details class="languages">
+        <summary aria-label="Choose language: English">
+          <img src="https://flagcdn.com/w40/gb.png" alt="">
+          <span lang="en">EN</span>
+        </summary>
+        <div class="language-options" role="group" aria-label="Choose language">
+          <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">
+            <img src="https://flagcdn.com/w40/gb.png" alt="">EN
+          </button>
+          <button type="button" data-lang="zh-Hans" lang="zh-Hans" aria-label="简体中文" aria-pressed="false">
+            <img src="https://flagcdn.com/w40/cn.png" alt="">ZH
+          </button>
+          <button type="button" data-lang="ru" lang="ru" aria-label="Русский" aria-pressed="false">
+            <img src="https://flagcdn.com/w40/ru.png" alt="">RU
+          </button>
+          <button type="button" data-lang="ky" lang="ky" aria-label="Кыргызча" aria-pressed="false">
+            <img src="https://flagcdn.com/w40/kg.png" alt="">KY
+          </button>
+        </div>
+      </details>
     </div>
   </header>
 
   <main class="shell">
-    <section class="game" aria-labelledby="game-title">
-      <div class="art">
-        <img class="game-image" src="./Your%20paragraph%20text%20%282%29.png" alt="" loading="lazy">
-      </div>
-
-      <div class="game-copy">
-        <p class="label">In development</p>
-        <h2 id="game-title">The Tale of Mind</h2>
-        <p class="tagline">Journey through the stages of life!</p>
-        <p class="description">
-          An RPG about human emotions and how they come together to shape who we are.
-        </p>
-        <p class="description">
-          You play as a teenager who finds himself inside his own mind. Here, emotions are
-          living beings with voices, opinions, and powers. Your decisions affect their
-          relationships, their strength in combat, and ultimately the hero’s fate.
-          Will you guide him toward harmony and healing, or let his emotions consume him?
-        </p>
-        <p class="demo">Demo planned for 2027</p>
-      </div>
+    <section class="intro" id="studio" aria-labelledby="who-title">
+      <h1 id="who-title" data-copy="who">Who We Are</h1>
+      <p class="mission" data-copy="mission">
+        SideFate Games is an independent studio creating games about choice, consequence, and fate.
+        We believe that every path matters and every story deserves to be told.
+      </p>
     </section>
 
-    <section class="contact" aria-label="Get in touch">
-      <p class="contact-copy">
-        If you’d like to discuss a partnership, cover the game, or simply get in touch, drop us a line.
+    <section class="game" aria-labelledby="game-title">
+      <p class="label" data-copy="label">In development</p>
+      <h2 id="game-title">The Tale of Mind</h2>
+      <p class="tagline" data-copy="tagline">Journey through the stages of life!</p>
+      <p class="description" data-copy="description">
+        An RPG about human emotions and how they come together to shape who we are.
       </p>
-      <div class="contacts">
-        <a class="social" href="mailto:sidefategames@gmail.com">
-          sidefategames@gmail.com <span class="email-arrow" aria-hidden="true">↗</span>
-        </a>
+      <p class="description" data-copy="story">
+        You play as a teenager who finds himself inside his own mind. Here, emotions are living
+        beings with voices, opinions, and powers. Your decisions affect their relationships, their
+        strength in combat, and ultimately the hero’s fate. Will you guide him toward harmony and
+        healing, or let his emotions consume him?
+      </p>
+      <p class="demo" data-copy="demo">Demo planned for 2027</p>
+    </section>
+
+    <section class="contact" id="reach-us" aria-labelledby="investment-title">
+      <div>
+        <h2 class="contact-heading" id="investment-title" data-copy="reach">Investors &amp; Partnerships</h2>
+        <p class="contact-copy" data-copy="contact">
+          To discuss investment, publishing, or other partnership opportunities for The Tale of Mind,
+          please email us.
+        </p>
       </div>
+      <a class="email" href="mailto:sidefategames@gmail.com">
+        sidefategames@gmail.com <span aria-hidden="true">↗</span>
+      </a>
     </section>
   </main>
 
-  <footer class="shell">
-    <h2 id="follow-us">Follow Us</h2>
-    <nav class="footer-nav" aria-labelledby="follow-us">
-      <a class="social-icon" href="https://x.com/sidefategames" aria-label="SideFate Games on X">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-7.4L5.5 22H2.4l7.3-8.4L1.9 2h6.5l4.5 6.8L18.9 2Zm-1.1 18h1.7L7.4 3.9H5.6L17.8 20Z"/>
-        </svg>
-      </a>
-      <!-- Add Press Kit, Steam, or Discord links here when available. -->
-    </nav>
-    <p class="copyright">© 2027 SideFate Games. All rights reserved.</p>
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-row">
+        <nav class="footer-links">
+          <a href="#studio" data-copy="who">Who We Are</a>
+          <a href="#game-title" data-copy="game">Game</a>
+          <a href="#reach-us" data-copy="reach">Investors &amp; Partnerships</a>
+        </nav>
+
+        <div class="footer-community">
+          <h2 id="follow-us" data-copy="follow">Follow Us</h2>
+          <div class="socials" data-socials role="group" aria-labelledby="follow-us"></div>
+        </div>
+
+        <a href="#studio">
+          <img class="studio-logo" src="./SideFate%20G%20A%20M%20E%20Sw.png" alt="SideFate Games">
+        </a>
+      </div>
+
+      <p class="copyright">
+        © 2027 SideFate Games. <span data-copy="rights">All rights reserved.</span>
+      </p>
+    </div>
   </footer>
+
+  <template id="social-icons">
+    <span class="social-icon" role="img" aria-label="Instagram" title="Instagram">
+      <svg class="outline-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="5"/>
+        <circle cx="12" cy="12" r="4"/>
+        <circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
+      </svg>
+    </span>
+
+    <a class="social-icon" href="https://x.com/sidefategames" aria-label="SideFate Games on X" title="X">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-7.4L5.5 22H2.4l7.3-8.4L1.9 2h6.5l4.5 6.8L18.9 2Zm-1.1 18h1.7L7.4 3.9H5.6L17.8 20Z"/>
+      </svg>
+    </a>
+
+    <span class="social-icon" role="img" aria-label="TikTok" title="TikTok">
+      <svg class="outline-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M14 3v12a4 4 0 1 1-4-4m4-8c1 4 3 5 6 5"/>
+      </svg>
+    </span>
+
+    <span class="social-icon" role="img" aria-label="Reddit" title="Reddit">
+      <svg class="outline-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <ellipse cx="12" cy="14" rx="8" ry="5"/>
+        <path d="m12 9 2-5 4 1M4 13a2 2 0 1 1 2-3m14 3a2 2 0 1 0-2-3M9 16q3 2 6 0"/>
+        <circle cx="9" cy="13" r=".7"/>
+        <circle cx="15" cy="13" r=".7"/>
+        <circle cx="19" cy="5" r="1.5"/>
+      </svg>
+    </span>
+
+    <span class="social-icon" role="img" aria-label="LinkedIn" title="LinkedIn">
+      <svg class="outline-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 10v9m5 0v-9m0 4c0-5 8-5 8 0v5"/>
+        <circle cx="5" cy="6" r="1"/>
+      </svg>
+    </span>
+
+    <span class="social-icon" role="img" aria-label="YouTube" title="YouTube">
+      <svg class="outline-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="2" y="5" width="20" height="14" rx="4"/>
+        <path d="m10 9 5 3-5 3z" fill="currentColor"/>
+      </svg>
+    </span>
+  </template>
+
+  <script>
+    const socialIcons = document.querySelector("#social-icons");
+
+    for (const row of document.querySelectorAll("[data-socials]")) {
+      row.append(socialIcons.content.cloneNode(true));
+    }
+
+    const copy = [...document.querySelectorAll("[data-copy]")];
+    const english = Object.fromEntries(
+      copy.map(node => [node.dataset.copy, node.textContent.trim()])
+    );
+
+    const translations = {
+      en: { ...english, language: "Choose language" },
+      "zh-Hans": {
+        who: "关于我们",
+        mission: "SideFate Games 是一家独立游戏工作室，专注于创作关于选择、后果与命运的游戏。我们相信，每一条道路都有意义，每一个故事都值得讲述。",
+        label: "开发中",
+        tagline: "踏上贯穿人生各个阶段的旅程！",
+        description: "一款探索人类情绪及其如何共同塑造我们的角色扮演游戏。",
+        story: "你将扮演一名进入自己内心世界的少年。在这里，情绪是拥有声音、观点和力量的鲜活存在。你的选择将改变它们之间的关系、战斗中的实力，以及主角最终的命运。你会引导他走向内心的平衡与疗愈，还是任由情绪将他吞没？",
+        demo: "试玩版计划于 2027 年推出",
+        reach: "投资与合作",
+        contact: "如有意探讨《The Tale of Mind》的投资、发行或其他合作机会，欢迎通过电子邮件联系我们。",
+        game: "游戏",
+        follow: "关注我们",
+        rights: "保留所有权利。",
+        language: "选择语言"
+      },
+      ru: {
+        who: "О студии",
+        mission: "SideFate Games — независимая студия, которая создаёт игры о выборе, его последствиях и судьбе. Мы верим, что каждый путь имеет значение и каждая история заслуживает того, чтобы её рассказали.",
+        label: "В разработке",
+        tagline: "Отправьтесь в путешествие через разные этапы жизни!",
+        description: "Ролевая игра о человеческих эмоциях и о том, как вместе они формируют нашу личность.",
+        story: "Вы играете за подростка, который оказывается внутри собственного сознания. Здесь эмоции — живые существа со своими голосами, взглядами и способностями. Ваши решения влияют на их отношения, силу в бою и судьбу героя. Поможете ли вы ему обрести гармонию и исцелиться или позволите эмоциям поглотить его?",
+        demo: "Демо запланировано на 2027 год",
+        reach: "Инвесторам и партнёрам",
+        contact: "Если вы хотите обсудить инвестиции, издание The Tale of Mind или другие варианты сотрудничества, напишите нам на почту.",
+        game: "Игра",
+        follow: "Подписывайтесь на нас",
+        rights: "Все права защищены.",
+        language: "Выбрать язык"
+      },
+      ky: {
+        who: "Биз жөнүндө",
+        mission: "SideFate Games — тандоо, анын кесепеттери жана тагдыр тууралуу оюндарды жараткан көз карандысыз студия. Биз ар бир жол маанилүү жана ар бир окуя баяндалууга татыктуу деп ишенебиз.",
+        label: "Иштелип жатат",
+        tagline: "Жашоонун ар кайсы баскычтарын аралап саякаттаңыз!",
+        description: "Адамдын сезимдери жана алар биригип инсанды кантип калыптандырары тууралуу ролдук оюн.",
+        story: "Сиз өз аң-сезиминин ичинде калган өспүрүмдүн ролун ойнойсуз. Бул жерде сезимдер — өз үнү, көз карашы жана күчү бар тирүү жандыктар. Сиздин чечимдериңиз алардын мамилесине, салгылаштагы күчүнө жана каармандын тагдырына таасир этет. Ага ички тең салмакты таап, айыгууга жардам бересизби же сезимдердин аны басып алышына жол бересизби?",
+        demo: "Демо версия 2027-жылга пландалууда",
+        reach: "Инвесторлорго жана өнөктөштөргө",
+        contact: "The Tale of Mind оюнуна инвестиция салуу, аны чыгаруу же башка кызматташуу мүмкүнчүлүктөрүн талкуулоо үчүн электрондук почта аркылуу бизге жазыңыз.",
+        game: "Оюн",
+        follow: "Бизге жазылыңыз",
+        rights: "Бардык укуктар корголгон.",
+        language: "Тилди тандоо"
+      }
+    };
+
+    const picker = document.querySelector(".languages");
+    const summary = picker.querySelector("summary");
+    const options = picker.querySelector(".language-options");
+    const buttons = [...options.querySelectorAll("[data-lang]")];
+
+    function selectLanguage(button) {
+      const language = button.dataset.lang;
+      const words = translations[language];
+
+      document.documentElement.lang = language;
+
+      for (const node of copy) {
+        node.textContent = words[node.dataset.copy];
+      }
+
+      const code = summary.querySelector("span");
+      code.textContent = button.textContent.trim();
+      code.lang = language;
+      summary.querySelector("img").src = button.querySelector("img").src;
+      summary.setAttribute("aria-label", words.language + ": " + button.getAttribute("aria-label"));
+      options.setAttribute("aria-label", words.language);
+
+      for (const option of buttons) {
+        option.setAttribute("aria-pressed", String(option === button));
+      }
+    }
+
+    for (const button of buttons) {
+      button.addEventListener("click", () => {
+        selectLanguage(button);
+        picker.open = false;
+        summary.focus();
+
+        try {
+          sessionStorage.setItem("sidefate-language", button.dataset.lang);
+        } catch {
+          // Language selection still works when storage is disabled.
+        }
+      });
+    }
+
+    try {
+      const saved = sessionStorage.getItem("sidefate-language");
+      const button = buttons.find(option => option.dataset.lang === saved);
+      if (button) selectLanguage(button);
+    } catch {
+      // The initial language is English.
+    }
+
+    picker.addEventListener("keydown", event => {
+      if (event.key === "Escape" && picker.open) {
+        picker.open = false;
+        summary.focus();
+      }
+    });
+
+    document.addEventListener("click", event => {
+      if (picker.open && !picker.contains(event.target)) {
+        picker.open = false;
+      }
+    });
+  </script>
 </body>
 </html>
