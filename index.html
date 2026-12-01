@@ -50,7 +50,7 @@
       align-items: center;
       gap: .75rem 1rem;
       min-height: 5.5rem;
-      padding-block: .75rem;
+      padding-block: 1.15rem .75rem;
     }
 
     .brand { justify-self: start; }
@@ -162,26 +162,9 @@
       stroke-linejoin: round;
     }
 
-    .intro {
-      padding-block: clamp(2.5rem, 6vw, 5rem) 2rem;
-      text-align: center;
-    }
-
-    .intro h1 {
-      color: var(--accent);
-      font-size: clamp(1.75rem, 4vw, 2.75rem);
-      line-height: 1.15;
-    }
-
-    .mission {
-      max-width: 62ch;
-      margin: .85rem auto 0;
-      color: var(--muted);
-    }
-
     .game {
+      margin-top: 2rem;
       padding: clamp(1.5rem, 5vw, 4rem);
-      border: 1px solid var(--accent);
       background: var(--panel);
       text-align: center;
     }
@@ -193,9 +176,13 @@
     }
 
     #game-title {
+      display: inline-block;
+      max-width: 100%;
       margin-top: .65rem;
-      font-size: clamp(2rem, 5vw, 4.25rem);
-      line-height: 1;
+      padding: .25em .45em;
+      border: 1px solid var(--accent);
+      font-size: clamp(1.75rem, 4vw, 3.25rem);
+      line-height: 1.05;
       letter-spacing: -.055em;
       text-transform: uppercase;
     }
@@ -214,6 +201,23 @@
     .demo {
       margin-top: 1.25rem;
       color: var(--accent);
+    }
+
+    .intro {
+      padding-block: 1.75rem 1rem;
+      text-align: left;
+    }
+
+    #who-title {
+      color: var(--accent);
+      font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+      line-height: 1.2;
+    }
+
+    .mission {
+      max-width: 62ch;
+      margin-top: .55rem;
+      color: var(--muted);
     }
 
     .contact {
@@ -336,17 +340,9 @@
   </header>
 
   <main class="shell">
-    <section class="intro" id="studio" aria-labelledby="who-title">
-      <h1 id="who-title" data-copy="who">Who We Are</h1>
-      <p class="mission" data-copy="mission">
-        SideFate Games is an independent studio creating games about choice, consequence, and fate.
-        We believe that every path matters and every story deserves to be told.
-      </p>
-    </section>
-
     <section class="game" aria-labelledby="game-title">
       <p class="label" data-copy="label">In development</p>
-      <h2 id="game-title">The Tale of Mind</h2>
+      <h1 id="game-title">The Tale of Mind</h1>
       <p class="tagline" data-copy="tagline">Journey through the stages of life!</p>
       <p class="description" data-copy="description">
         An RPG about human emotions and how they come together to shape who we are.
@@ -358,6 +354,14 @@
         healing, or let his emotions consume him?
       </p>
       <p class="demo" data-copy="demo">Demo planned for 2027</p>
+    </section>
+
+    <section class="intro" id="studio" aria-labelledby="who-title">
+      <h2 id="who-title" data-copy="who">Who We Are</h2>
+      <p class="mission" data-copy="mission">
+        SideFate Games is an independent studio creating games about choice, consequence, and fate.
+        We believe that every path matters and every story deserves to be told.
+      </p>
     </section>
 
     <section class="contact" id="reach-us" aria-labelledby="investment-title">
@@ -542,7 +546,7 @@
         try {
           sessionStorage.setItem("sidefate-language", button.dataset.lang);
         } catch {
-          // Language selection still works when storage is disabled.
+          // The picker works without session storage.
         }
       });
     }
